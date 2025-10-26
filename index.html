@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Account Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+        h1 { text-align: center; }
+        input, button { padding: 8px; margin: 5px 0; width: 100%; }
+        #transactions { max-height: 150px; overflow-y: auto; border: 1px solid #ddd; padding: 5px; }
+    </style>
+</head>
+<body>
+
+    <h1>Bank Account Management</h1>
+
+    <div>
+        <label>Account Holder:</label>
+        <input type="text" id="accountHolder" placeholder="Enter your name">
+        <label>Initial Balance:</label>
+        <input type="number" id="initialBalance" placeholder="Enter initial balance">
+        <button onclick="createAccount()">Create Account</button>
+    </div>
+
+    <hr>
+
+    <div id="bankOperations" style="display:none;">
+        <h3>Operations</h3>
+        <label>Amount:</label>
+        <input type="number" id="amount" placeholder="Enter amount">
+        <button onclick="deposit()">Deposit</button>
+        <button onclick="withdraw()">Withdraw</button>
+        <button onclick="checkBalance()">Check Balance</button>
+        <button onclick="showTransactions()">Show Transactions</button>
+
+        <h4>Balance: <span id="balance">0</span></h4>
+        <div id="transactions"></div>
+    </div>
+
+    <script>
+        let account = null;
+
+        function createAccount() {
+            const holder = document.getElementById('accountHolder').value;
+            const balance = parseFloat(document.getElementById('initialBalance').value);
+            if (!holder || isNaN(balance) || balance < 0) {
+                alert("Please enter valid details!");
+                return;
+            }
+            account = {
+                holder: holder,
+                balance: balance,
+                transactions: [`Account created with balance: ${balance}`]
+            };
+            document.getElementById('bankOperations').style.display = 'block';
+            document.getElementById('balance').innerText = balance;
+            alert("Account created successfully!");
+        }
+
+        function deposit() {
+            const amount = parseFloat(document.getElementById('amount').value);
+            if (isNaN(amount) || amount <= 0) {
+                alert("Enter a valid deposit amount!");
+                return;
+            }
+            account.balance += amount;
+            account.transactions.push(`Deposited: ${amount}, New Balance: ${account.balance}`);
+            document.getElementById('balance').innerText = account.balance;
+        }
+
+        function withdraw() {
+            const amount = parseFloat(document.getElementById('amount').value);
+            if (isNaN(amount) || amount <= 0) {
+                alert("Enter a valid withdrawal amount!");
+                return;
+            }
+            if (amount > account.balance) {
+                alert("Insufficient balance!");
+                return;
+            }
+            account.balance -= amount;
+            account.transactions.push(`Withdrawn: ${amount}, New Balance: ${account.balance}`);
+            document.getElementById('balance').innerText = account.balance;
+        }
+
+        function checkBalance() {
+            alert(`Current Balance: ${account.balance}`);
+        }
+
+        function showTransactions() {
+            const transDiv = document.getElementById('transactions');
+            transDiv.innerHTML = account.transactions.join('<br>');
+        }
+    </script>
+
+</body>
+</html>
